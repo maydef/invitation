@@ -1,4 +1,4 @@
-# Undangan Pernikahan Digital — Bernadya & Fahmi (Vintage Jawa)
+# Undangan Pernikahan Digital
 
 Template undangan pernikahan digital bertema **Vintage Jawa** yang responsif (khususnya untuk tampilan smartphone) dan siap di-deploy ke **GitHub Pages** tanpa backend.
 
