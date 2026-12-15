@@ -1,0 +1,1173 @@
+/* ==========================================================================
+   VINTAGE JAWA 02 FOTO — LEAFITATION REPLICA FOR BERNADYA & FAHMI
+   Exact split-screen desktop (#desk_cov + 500px #isi) & mobile-first layout
+   ========================================================================== */
+
+:root {
+  --cream: #F3DDBF;
+  --cream-light: #FEF4E7;
+  --dark-card: #2F2F2FBA;
+  --dark-bg: #1c1714;
+  --white: #FFFFFF;
+  --black: #000000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body.locked-scroll {
+  overflow-y: hidden;
+  height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Spacers matching Elementor layout */
+.spacer-30 { height: 30px; }
+.spacer-50 { height: 50px; }
+.spacer-100 { height: 100px; }
+.spacer-110 { height: 110px; }
+.spacer-230 { height: 180px; }
+.spacer-cover-top { height: 18px; }
+.spacer-cover-mid { height: 42px; }
+.spacer-cover-bottom { height: 140px; }
+
+/* ==========================================================================
+   SPLIT-SCREEN LAYOUT (#desk_cov + #isi)
+   ========================================================================== */
+#desk_cov {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: calc(100% - 500px);
+  height: 100vh;
+  overflow: hidden;
+  background-image: url("assets/image/MODERN-JAWA-FALLBACK-min.jpg");
+  background-position: bottom center;
+  background-size: cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 50px;
+}
+
+.desk-cov-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #000000 75%);
+  opacity: 0.6;
+}
+
+.desk-cov-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.desk-sub,
+.desk-date {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+.desk-names {
+  font-family: 'Vidaloka', serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 44px;
+  color: var(--white);
+  margin: 10px 0;
+}
+
+#isi {
+  margin-left: calc(100% - 500px);
+  width: 500px;
+  min-height: 100vh;
+  background-image: url("assets/image/paper-plos-p-1.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-color: #251e1a;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+  #desk_cov { width: 50%; }
+  #isi { margin-left: 50%; width: 50%; }
+}
+
+@media (max-width: 768px) {
+  #desk_cov { display: none; }
+  #isi { margin-left: auto; margin-right: auto; width: 100%; }
+}
+
+/* ==========================================================================
+   1. COVER OVERLAY (#ajaib-cover)
+   ========================================================================== */
+#ajaib-cover {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 500px;
+  height: 100vh;
+  z-index: 999;
+  background-image: url("assets/image/MODERN-JAWA-FALLBACK-min.jpg");
+  background-position: center center;
+  background-size: cover;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 12vh;
+  transition: opacity 0.5s ease;
+}
+
+@media (max-width: 900px) and (min-width: 769px) {
+  #ajaib-cover { width: 50%; }
+}
+
+@media (max-width: 768px) {
+  #ajaib-cover { width: 100%; left: 0; }
+}
+
+.cover-inner-card {
+  position: relative;
+  width: 100%;
+  margin: 0 20px;
+  padding: 20px 30px 40px 30px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+.cover-eyebrow {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.cover-title {
+  font-family: 'Vidaloka', serif;
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 500;
+  letter-spacing: 0px;
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.cover-kepada,
+.cover-tamu {
+  font-family: 'Open Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  color: var(--white);
+}
+
+.cover-tamu {
+  margin: 6px 0 16px;
+}
+
+.btn-leaf-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Aboreto', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--black);
+  background-image: linear-gradient(104deg, var(--cream-light) 0%, var(--cream) 100%);
+  border: none;
+  border-radius: 100px;
+  padding: 10px 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+
+.btn-leaf-gold:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   2. HERO MOTION + PARTICLES + WAYANG
+   ========================================================================== */
+.hero-motion-section {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 13vh 20px 50px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: url("assets/image/MODERN-JAWA-FALLBACK-min.jpg") 50% 50% / cover no-repeat fixed;
+}
+
+.particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hero-bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  opacity: 1;
+}
+
+.hero-arch-card {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  margin: 0 20px;
+  border-radius: 500px 500px 0 0;
+  text-align: center;
+}
+
+.hero-motion-section:not(.hero-started) .wayang-img,
+.hero-motion-section:not(.hero-started) .hero-sub,
+.hero-motion-section:not(.hero-started) .hero-names,
+.hero-motion-section:not(.hero-started) .hero-date {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.hero-motion-section.hero-started .wayang-img,
+.hero-motion-section.hero-started .hero-sub,
+.hero-motion-section.hero-started .hero-names,
+.hero-motion-section.hero-started .hero-date {
+  transition: opacity 1.2s ease 3.2s, transform 1.2s ease 3.2s;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wayang-img {
+  width: 18%;
+  max-width: 68px;
+  height: auto;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.hero-sub {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.hero-names {
+  font-family: 'Vidaloka', serif;
+  font-size: clamp(20px, 5.5vw, 26px);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--white);
+  margin: 6px 0;
+  line-height: 1.2;
+}
+
+.hero-date {
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--white);
+}
+
+/* ==========================================================================
+   3. QUOTE SECTION ("WE FOUND LOVE")
+   ========================================================================== */
+.quote-section {
+  position: relative;
+  overflow: hidden;
+  padding: 50px 0;
+  background-image: url("assets/image/potongan-fallback.jpg");
+  background-position: center center;
+  background-size: cover;
+  background-attachment: fixed;
+  background-color: #1f1916;
+}
+
+.quote-inner {
+  position: relative;
+  margin: 0 40px;
+  padding: 40px 0 60px;
+  text-align: center;
+}
+
+.quote-arch-slideshow {
+  position: relative;
+  height: 430px;
+  border: 7px solid var(--cream);
+  border-radius: 185px 185px 0 0;
+  overflow: hidden;
+  background: #2b231f;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.bunga-ornament {
+  position: absolute;
+  width: 50%;
+  max-width: 190px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.bunga-right {
+  top: -15px;
+  right: -40px;
+  animation: swaySlow 4s ease-in-out infinite alternate;
+}
+
+.bunga-left {
+  top: 365px;
+  left: -40px;
+  animation: swaySlowFlipped 4s ease-in-out infinite alternate;
+}
+
+@keyframes swaySlowFlipped {
+  from { transform: scaleX(-1) rotate(-4deg); }
+  to { transform: scaleX(-1) rotate(4deg); }
+}
+
+.quote-heading {
+  position: relative;
+  z-index: 10;
+  margin-top: 22px;
+  font-family: 'Vidaloka', serif;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 30px;
+  color: var(--white);
+}
+
+.quote-text {
+  position: relative;
+  z-index: 10;
+  margin: 10px 10px 20px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--white);
+}
+
+.quote-text p + p {
+  margin-top: 12px;
+  color: var(--cream);
+}
+
+/* ==========================================================================
+   4 & 6. BATIK DARK PILL CARD SECTIONS (Bride & Groom + Wedding Event)
+   ========================================================================== */
+.batik-pattern-section {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 30px;
+  background-image: url("assets/image/MODERN-JAWA-FALLBACK-min.jpg");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.pill-dark-card {
+  background-color: var(--dark-card);
+  border: 5px solid var(--cream);
+  border-radius: 500px;
+  padding: 85px 36px;
+  text-align: center;
+  box-shadow: 0 0 16px rgba(0, 0, 0, 0.55);
+}
+
+.script-title-lg {
+  font-family: 'Imperial Script', cursive;
+  font-size: 38px;
+  line-height: 34px;
+  color: var(--white);
+  margin-bottom: 14px;
+}
+
+.body-copy {
+  font-family: 'Poppins', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.portrait-slideshow {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  height: 370px;
+  margin: 25px auto 26px;
+  border: 3px solid var(--cream);
+  border-radius: 169px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  background: #2b231f;
+}
+
+.pinyon-name {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: -4px;
+}
+
+.vidaloka-fullname {
+  font-family: 'Vidaloka', serif;
+  font-size: 24px;
+  line-height: 32px;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+
+.ampersand-big {
+  font-family: 'Cormorant Infant', serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1em;
+  color: var(--white);
+}
+
+.btn-cream-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Aboreto', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--black);
+  background-image: linear-gradient(104deg, var(--white) 0%, var(--cream) 100%);
+  border: 2px solid var(--cream);
+  border-radius: 100px;
+  padding: 9px 20px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-cream-pill:hover {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. SAVE THE DATE & COUNTDOWN
+   ========================================================================== */
+.save-date-section {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: #1d1613;
+}
+
+.kenburns-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.kenburns-slideshow .slide.active {
+  animation: kenBurnsZoom 10s ease-in-out infinite alternate;
+}
+
+@keyframes kenBurnsZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.save-date-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0) 20%, rgba(0, 0, 0, 0.88) 100%);
+}
+
+.save-date-content {
+  position: relative;
+  z-index: 3;
+  padding: 40px 20px;
+}
+
+.save-date-eyebrow {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 2.5px;
+  color: var(--white);
+}
+
+.vertical-line {
+  width: 2px;
+  height: 36px;
+  background: var(--white);
+  margin: 12px auto;
+}
+
+.save-date-big {
+  font-family: 'EB Garamond', serif;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.08;
+  color: var(--white);
+}
+
+.floral-divider-img {
+  width: 80%;
+  max-width: 260px;
+  height: auto;
+  margin: 14px auto;
+  display: block;
+}
+
+.countdown-wrapper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  max-width: 360px;
+  margin: 16px auto 0;
+}
+
+.cd-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cd-digits {
+  font-family: 'EB Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+.cd-label {
+  font-family: 'Poppins', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--white);
+}
+
+/* ==========================================================================
+   6. WEDDING EVENT EXTRAS
+   ========================================================================== */
+.wayang-event-img {
+  width: 40%;
+  max-width: 110px;
+  margin: 0 auto 20px;
+  display: block;
+}
+
+.pinyon-section-title {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 34px;
+  line-height: 1.25;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.event-intro {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--white);
+  padding: 0 10px;
+}
+
+.event-date-vidaloka {
+  font-family: 'Vidaloka', serif;
+  font-size: 17px;
+  text-transform: uppercase;
+  color: var(--white);
+  margin: 8px 0 4px;
+}
+
+.event-pin {
+  font-size: 24px;
+  color: var(--white);
+  margin: 18px 0 8px;
+}
+
+/* ==========================================================================
+   7. LOVE STORY
+   ========================================================================== */
+.love-story-section {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 24px;
+  background: #231c18;
+  text-align: center;
+}
+
+.story-slideshow {
+  position: relative;
+  height: 360px;
+  margin: 24px 0;
+  border: 4px solid var(--cream);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #2b231f;
+}
+
+.bunga-story {
+  width: 140px;
+  margin: 0 auto 10px;
+  display: block;
+}
+
+.goyang-1 {
+  animation: swaySlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes swaySlow {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+
+.story-chapters {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.story-chapter h3 {
+  font-family: 'Vidaloka', serif;
+  font-size: 19px;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+
+.story-chapter p {
+  font-size: 13px;
+  color: var(--white);
+}
+
+/* ==========================================================================
+   8. OUR MOMENT (Video + Carousel + Justified Gallery)
+   ========================================================================== */
+.our-moment-section {
+  padding: 60px 18px;
+  background: #1a1412;
+  text-align: center;
+}
+
+.moment-quote {
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  color: var(--cream);
+  margin-bottom: 24px;
+}
+
+.videoWrapper {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--cream);
+  background: #000;
+}
+
+.videoWrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-wrapper {
+  margin-bottom: 18px;
+}
+
+.carousel-main {
+  position: relative;
+  height: 280px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid var(--cream);
+  margin-bottom: 10px;
+}
+
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  border: none;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.8s ease;
+}
+
+.carousel-slide.active {
+  opacity: 1;
+}
+
+.carousel-thumbs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.thumb-item {
+  height: 54px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  background-size: cover;
+  background-position: center;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.thumb-item.active {
+  border-color: var(--cream);
+  opacity: 1;
+}
+
+.justified-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.j-item {
+  height: 180px;
+  border: none;
+  border-radius: 8px;
+  background-size: cover;
+  background-position: center;
+  cursor: pointer;
+}
+
+.j-item.wide {
+  grid-column: span 2;
+  height: 200px;
+}
+
+/* ==========================================================================
+   9. WEDDING GIFT (#btnAmplop & #amplop)
+   ========================================================================== */
+.gift-section {
+  padding: 50px 24px;
+  background: #231c18;
+  text-align: center;
+}
+
+.gift-box-card {
+  background: var(--dark-card);
+  border: 3px solid var(--cream);
+  border-radius: 24px;
+  padding: 36px 20px;
+}
+
+.amplop-collapse {
+  display: none;
+  margin-top: 24px;
+}
+
+.amplop-collapse.open {
+  display: block;
+}
+
+.amplop-inner {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(243, 221, 191, 0.4);
+  border-radius: 16px;
+  padding: 24px 16px;
+}
+
+.bank-logo {
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+
+.gift-detail {
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 6px;
+}
+
+.gift-line {
+  height: 1px;
+  background: rgba(243, 221, 191, 0.35);
+  margin: 22px auto;
+  width: 80%;
+}
+
+/* ==========================================================================
+   10. RSVP & 11. BEST WISHES (CUI)
+   ========================================================================== */
+.rsvp-section,
+.wishes-section {
+  padding: 50px 24px;
+  background: #1a1412;
+  text-align: center;
+}
+
+.rsvp-card {
+  background: var(--dark-card);
+  border: 3px solid var(--cream);
+  border-radius: 24px;
+  padding: 32px 20px;
+}
+
+.leaf-form {
+  text-align: left;
+}
+
+.leaf-form label {
+  display: block;
+  font-size: 13px;
+  color: var(--cream);
+  margin: 12px 0 6px;
+}
+
+.leaf-form input,
+.leaf-form select,
+.cui-form input,
+.cui-form textarea,
+.cui-form select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(243, 221, 191, 0.45);
+  background: rgba(255, 255, 255, 0.94);
+  color: #1f1916;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  margin-bottom: 10px;
+  outline: none;
+}
+
+.full-submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cui-wrapper {
+  background: rgba(255, 248, 235, 0.06);
+  border: 2px solid var(--cream);
+  border-radius: 16px;
+  padding: 18px 14px;
+  text-align: left;
+}
+
+.cui-header-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+
+.cui-attendance-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cui-card {
+  border-radius: 10px;
+  padding: 10px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(243, 221, 191, 0.35);
+}
+
+.cui-card span:first-child {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.cui-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.cui-submit-btn {
+  background: linear-gradient(104deg, var(--white) 0%, var(--cream) 100%);
+  color: var(--black);
+  border: none;
+  border-radius: 999px;
+  padding: 9px 24px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cui-comments-list {
+  list-style: none;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.cui-item {
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 3px solid var(--cream);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.cui-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.cui-item-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--cream);
+}
+
+.cui-item-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(243, 221, 191, 0.2);
+  color: var(--cream-light);
+}
+
+.cui-item-msg {
+  font-size: 13px;
+  color: var(--white);
+}
+
+/* ==========================================================================
+   12. CLOSING & FOOTER
+   ========================================================================== */
+.closing-section {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 24px 120px;
+  background: #231c18;
+  text-align: center;
+}
+
+.closing-slideshow {
+  position: relative;
+  height: 380px;
+  border: 4px solid var(--cream);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.closing-text {
+  font-size: 14px;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+
+.closing-names {
+  font-family: 'Vidaloka', serif;
+  font-size: 38px;
+  color: var(--cream);
+  position: relative;
+  z-index: 3;
+}
+
+.wayang-closing {
+  position: absolute;
+  bottom: -20px;
+  width: 110px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.wayang-c-left {
+  left: -20px;
+  transform: rotate(25deg);
+}
+
+.wayang-c-right {
+  right: -20px;
+  transform: rotate(335deg);
+}
+
+.leaf-footer {
+  background: #120e0c;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+.footer-credit {
+  font-family: 'Cinzel', serif;
+  font-size: 14px;
+  color: var(--cream);
+}
+
+.footer-sub {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ==========================================================================
+   FLOATING AUDIO BUTTON + LIGHTBOX + TOAST + REVEAL
+   ========================================================================== */
+.audio-box {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  z-index: 950;
+}
+
+.audio-float-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--cream);
+  background: rgba(30, 22, 18, 0.9);
+  color: var(--cream);
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+}
+
+.audio-float-btn.spinning i {
+  animation: spinDisc 4s linear infinite;
+}
+
+@keyframes spinDisc {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+.lightbox-img {
+  max-width: 100%;
+  max-height: 85vh;
+  border: 2px solid var(--cream);
+  border-radius: 10px;
+}
+
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-16px);
+  z-index: 1300;
+  background: #2b211c;
+  color: var(--cream-light);
+  border: 1px solid var(--cream);
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
