@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Check-In Lokasi - Sofia &amp; Fahmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Vidaloka&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #F3DDBF;
+      --dark-bg: #1c1714;
+      --card-bg: #27201c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark-bg);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      padding: 28px 16px 60px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: 'Vidaloka', serif;
+      font-size: 30px;
+      margin: 6px 0;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--cream);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+
+    .section-script {
+      font-family: 'Pinyon Script', cursive;
+      font-size: 34px;
+      color: var(--cream);
+      margin-bottom: 8px;
+    }
+
+    .venue-qr-box {
+      display: inline-block;
+      background: #fff;
+      padding: 18px;
+      border-radius: 14px;
+      margin: 18px 0;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(104deg, #fff 0%, var(--cream) 100%);
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 6px 4px;
+    }
+
+    @media print {
+      body { background: #fff; color: #000; padding: 0; }
+      .no-print { display: none !important; }
+      .card { border-color: #000; background: #fff; color: #000; }
+      .section-script, .eyebrow { color: #000; }
+      .subtitle { color: #333; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="eyebrow">The Wedding Of</p>
+      <h1 class="title">Sofia Juanita &amp; Fahmi Andriansyah</h1>
+      <p class="subtitle">Sabtu, 30 Januari 2027 • Kebon Kita Space, Tangerang</p>
+    </div>
+
+    <section class="card">
+      <p class="section-script">QR Code Check-In Lokasi</p>
+      <p class="subtitle">
+        Cukup 1 QR Code ini untuk seluruh tamu undangan saat check-in di lokasi acara.<br />
+        Tamu cukup membuka undangan dan klik <strong>Scan QR Kehadiran</strong> lalu scan QR ini.
+      </p>
+      <div id="venueQr" class="venue-qr-box"></div>
+      <p class="subtitle">Kode Check-In: <strong>SOFIA-FAHMI-2027-CHECKIN</strong></p>
+      <div class="no-print" style="margin-top: 14px;">
+        <button type="button" class="btn-pill" onclick="window.print()">Cetak QR Check-In</button>
+        <button type="button" class="btn-pill" id="btnDownloadVenueQr">Download PNG</button>
+        <a href="index.html" class="btn-pill">Kembali ke Undangan</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    (function () {
+      const VENUE_CODE = 'SOFIA-FAHMI-2027-CHECKIN';
+      const venueQrEl = document.getElementById('venueQr');
+
+      new QRCode(venueQrEl, {
+        text: VENUE_CODE,
+        width: 240,
+        height: 240,
+        colorDark: '#1c1714',
+        colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.H
+      });
+
+      document.getElementById('btnDownloadVenueQr').addEventListener('click', () => {
+        const canvas = venueQrEl.querySelector('canvas');
+        const img = venueQrEl.querySelector('img');
+        const url = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+        if (!url) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'qr-checkin-sofia-fahmi.png';
+        a.click();
+      });
+    })();
+  </script>
+</body>
+
+</html>
