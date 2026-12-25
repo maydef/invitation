@@ -384,17 +384,20 @@
 
         <div class="gift-line"></div>
 
-        <!-- CHECK-IN KEHADIRAN (SCAN QR DI LOKASI) -->
-        <div class="checkin-box" id="checkinSection" data-reveal>
-          <p class="pinyon-section-title">Kehadiran di Lokasi</p>
+        <!-- QR CODE UNDANGAN TAMU (UNTUK DISCAN ADMIN DI LOKASI) -->
+        <div class="checkin-box" id="guestQrSection" data-reveal>
+          <p class="pinyon-section-title">QR Code Undangan</p>
           <p class="body-copy">
-            Saat tiba di lokasi acara, silakan tekan tombol di bawah untuk mengaktifkan kamera dan scan QR Code
-            kehadiran guna memverifikasi daftar tamu undangan.
+            Tunjukkan QR Code berikut kepada penerima tamu di lokasi acara untuk verifikasi kehadiran Anda.
           </p>
-          <button type="button" id="btnOpenScanner" class="btn-cream-pill full-submit">
-            <i class="fas fa-qrcode" aria-hidden="true"></i>
-            <span>Scan QR Kehadiran</span>
-          </button>
+          <div id="guestQrCard" class="guest-qr-card hidden">
+            <div id="guestQrBox" class="guest-qr-box"></div>
+            <p id="guestQrName" class="gift-detail" style="margin-top: 10px;"></p>
+            <p id="guestQrCodeText" class="guest-qr-code-text"></p>
+          </div>
+          <p id="guestQrEmpty" class="body-copy" style="color: var(--cream);">
+            Buka undangan melalui link personal Anda untuk menampilkan QR Code kehadiran.
+          </p>
         </div>
       </div>
     </section>
@@ -492,50 +495,10 @@
     <img id="lightboxImg" src="" alt="Foto Pernikahan" class="lightbox-img" />
   </div>
 
-  <!-- QR ATTENDANCE SCANNER MODAL -->
-  <div id="qrScannerModal" class="qr-modal hidden" role="dialog" aria-modal="true" aria-label="Scan QR Kehadiran">
-    <div class="qr-modal-card">
-      <button type="button" id="qrModalClose" class="qr-modal-close" aria-label="Tutup">&times;</button>
-      <p class="pinyon-section-title">Scan QR Kehadiran</p>
-      <p class="qr-modal-sub">Arahkan kamera ke QR Code kehadiran di lokasi acara atau QR Code tamu.</p>
-
-      <div class="qr-guest-input-wrap">
-        <label for="scannerGuestName">Nama Tamu (sesuai undangan)</label>
-        <input type="text" id="scannerGuestName" placeholder="Masukkan nama lengkap Anda" />
-      </div>
-
-      <div id="qrReader" class="qr-reader-box"></div>
-
-      <div id="qrScanResult" class="qr-scan-result hidden" role="status" aria-live="polite"></div>
-
-      <div class="qr-modal-actions">
-        <button type="button" id="btnRestartScanner" class="btn-cream-pill hidden">
-          <i class="fas fa-redo" aria-hidden="true"></i>
-          <span>Scan Ulang</span>
-        </button>
-        <button type="button" id="btnStopScanner" class="btn-cream-pill">
-          <i class="fas fa-times" aria-hidden="true"></i>
-          <span>Tutup Kamera</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- CHECK-IN RESULT POPUP -->
-  <div id="checkinPopup" class="checkin-popup hidden" role="alertdialog" aria-modal="true"
-    aria-labelledby="checkinPopupTitle">
-    <div class="checkin-popup-card">
-      <div id="checkinPopupIcon" class="checkin-popup-icon"></div>
-      <h3 id="checkinPopupTitle" class="checkin-popup-title"></h3>
-      <p id="checkinPopupMsg" class="checkin-popup-msg"></p>
-      <button type="button" id="checkinPopupClose" class="btn-cream-pill">Tutup</button>
-    </div>
-  </div>
-
   <!-- TOAST -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
 

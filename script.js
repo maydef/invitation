@@ -44,8 +44,6 @@
     coverGuestName.textContent = cleanName;
     document.getElementById('rsvpName').value = cleanName;
     document.getElementById('wishName').value = cleanName;
-    const scannerGuestInput = document.getElementById('scannerGuestName');
-    if (scannerGuestInput) scannerGuestInput.value = cleanName;
   }
 
   /* ------------------------------------------------------------------------
@@ -407,180 +405,51 @@
   syncWishesFromApi();
 
   /* ------------------------------------------------------------------------
-     9. QR CODE KEHADIRAN DI LOKASI (1 QR CHECK-IN & VALIDASI SHEET "undangan")
+     9. QR CODE UNDANGAN TAMU (TAMPILKAN QR UNIK TAMU UNTUK DISCAN ADMIN)
   ------------------------------------------------------------------------ */
-  const VENUE_QR_CODE = 'SOFIA-FAHMI-2027-CHECKIN';
-  const btnOpenScanner = document.getElementById('btnOpenScanner');
-  const qrModal = document.getElementById('qrScannerModal');
-  const qrModalClose = document.getElementById('qrModalClose');
-  const btnStopScanner = document.getElementById('btnStopScanner');
-  const btnRestartScanner = document.getElementById('btnRestartScanner');
-  const qrScanResult = document.getElementById('qrScanResult');
-  const scannerGuestInput = document.getElementById('scannerGuestName');
+  async function initGuestQrCode() {
+    const guestQrCard = document.getElementById('guestQrCard');
+    const guestQrBox = document.getElementById('guestQrBox');
+    const guestQrName = document.getElementById('guestQrName');
+    const guestQrCodeText = document.getElementById('guestQrCodeText');
+    const guestQrEmpty = document.getElementById('guestQrEmpty');
+    if (!guestQrCard || !guestQrBox || typeof QRCode === 'undefined') return;
 
-  const checkinPopup = document.getElementById('checkinPopup');
-  const checkinPopupIcon = document.getElementById('checkinPopupIcon');
-  const checkinPopupTitle = document.getElementById('checkinPopupTitle');
-  const checkinPopupMsg = document.getElementById('checkinPopupMsg');
-  const checkinPopupClose = document.getElementById('checkinPopupClose');
+    const guestName = toParam ? toParam.trim() : '';
+    let qrCodeVal = (params.get('code') || '').trim();
 
-  let html5QrScanner = null;
-  let isScannerRunning = false;
-
-  function showCheckinPopup(type, title, message) {
-    if (!checkinPopup) return;
-    checkinPopupIcon.className = `checkin-popup-icon ${type}`;
-    checkinPopupIcon.innerHTML = type === 'ok'
-      ? '<i class="fas fa-check-circle" aria-hidden="true"></i>'
-      : type === 'warn'
-        ? '<i class="fas fa-exclamation-circle" aria-hidden="true"></i>'
-        : '<i class="fas fa-times-circle" aria-hidden="true"></i>';
-    checkinPopupTitle.textContent = title;
-    checkinPopupMsg.textContent = message;
-    checkinPopup.classList.remove('hidden');
-  }
-
-  if (checkinPopupClose) {
-    checkinPopupClose.addEventListener('click', () => checkinPopup.classList.add('hidden'));
-  }
-  if (checkinPopup) {
-    checkinPopup.addEventListener('click', (e) => {
-      if (e.target === checkinPopup) checkinPopup.classList.add('hidden');
-    });
-  }
-
-  function showScanResult(isValid, title, detail) {
-    qrScanResult.classList.remove('hidden', 'valid', 'invalid');
-    qrScanResult.classList.add(isValid ? 'valid' : 'invalid');
-    qrScanResult.innerHTML = `<strong>${escapeHtml(title)}</strong><br/><span>${escapeHtml(detail)}</span>`;
-  }
-
-  async function verifyAndCheckinGuest(guestName) {
-    try {
-      const res = await fetch(
-        `${WISHES_API_URL}?action=checkin&name=${encodeURIComponent(guestName)}`,
-        { cache: 'no-store' }
-      );
-      const data = await res.json();
-      if (data && typeof data.ok === 'boolean') {
-        return data;
-      }
-      return {
-        ok: false,
-        reason: 'api_error',
-        message: 'Respons API Spreadsheet tidak valid. Pastikan Google Apps Script sudah diperbarui dan di-deploy ulang.',
-      };
-    } catch {
-      return {
-        ok: false,
-        reason: 'network_error',
-        message: 'Gagal terhubung ke Google Spreadsheet. Periksa koneksi internet Anda.',
-      };
-    }
-  }
-
-  async function stopQrCamera() {
-    if (html5QrScanner && isScannerRunning) {
+    if (!qrCodeVal && guestName && WISHES_API_URL) {
       try {
-        await html5QrScanner.stop();
-      } catch {
-        // ignore stop errors
-      }
-      isScannerRunning = false;
-    }
-  }
-
-  async function startQrCamera() {
-    if (typeof Html5Qrcode === 'undefined') {
-      showScanResult(false, 'Scanner Tidak Tersedia', 'Library kamera gagal dimuat. Pastikan koneksi internet aktif.');
-      return;
-    }
-
-    qrScanResult.classList.add('hidden');
-    btnRestartScanner.classList.add('hidden');
-
-    if (!html5QrScanner) {
-      html5QrScanner = new Html5Qrcode('qrReader');
-    }
-
-    await stopQrCamera();
-    try {
-      await html5QrScanner.start(
-        { facingMode: 'environment' },
-        { fps: 10, qrbox: { width: 220, height: 220 } },
-        async (decodedText) => {
-          await stopQrCamera();
-          btnRestartScanner.classList.remove('hidden');
-
-          const code = String(decodedText || '').trim();
-          if (code !== VENUE_QR_CODE) {
-            showScanResult(false, 'QR Code Tidak Valid', 'Pastikan Anda memindai QR Code Check-In resmi di lokasi acara.');
-            showCheckinPopup('err', 'Check-In Ditolak', 'QR Code yang dipindai bukan QR Code Check-In resmi lokasi acara.');
-            return;
-          }
-
-          const guestName = scannerGuestInput ? scannerGuestInput.value.trim() : '';
-          if (!guestName) {
-            showScanResult(false, 'Nama Tamu Belum Diisi', 'Silakan isi Nama Tamu sesuai undangan lalu klik Scan Ulang.');
-            showCheckinPopup('warn', 'Nama Belum Diisi', 'Silakan masukkan nama lengkap Anda sesuai undangan terlebih dahulu.');
-            return;
-          }
-
-          const result = await verifyAndCheckinGuest(guestName);
-          if (result.ok) {
-            showScanResult(true, 'Confirmed', result.message);
-            showCheckinPopup('ok', 'Confirmed', `${result.message} Status Anda di daftar undangan telah diperbarui menjadi scanned.`);
-            showToast('Check-in berhasil');
-          } else if (result.reason === 'already_scanned') {
-            showScanResult(false, 'Sudah Check-In', result.message);
-            showCheckinPopup('warn', 'Anda Sudah Check In', `Nama "${result.name || guestName}" sudah berstatus scanned dan tidak dapat melakukan scan ulang.`);
-            showToast('Anda sudah check in');
-          } else {
-            showScanResult(false, 'Check-In Ditolak', result.message);
-            showCheckinPopup('err', 'Check-In Ditolak', result.message);
-            showToast('Check-in ditolak');
-          }
-        },
-        () => {
-          // ignore per-frame scan errors
+        const res = await fetch(`${WISHES_API_URL}?action=guests`, { cache: 'no-store' });
+        const list = await res.json();
+        if (Array.isArray(list)) {
+          const norm = guestName.toLowerCase().replace(/\s+/g, ' ');
+          const found = list.find((g) => String(g.name || '').trim().toLowerCase().replace(/\s+/g, ' ') === norm);
+          if (found && found.code) qrCodeVal = found.code;
         }
-      );
-      isScannerRunning = true;
-    } catch {
-      showScanResult(
-        false,
-        'Kamera Tidak Dapat Diaktifkan',
-        'Mohon izinkan akses kamera pada browser dan pastikan situs dibuka melalui HTTPS atau localhost.'
-      );
+      } catch {
+        // ignore network error
+      }
     }
-  }
 
-  async function closeQrModal() {
-    await stopQrCamera();
-    qrModal.classList.add('hidden');
-  }
+    if (!qrCodeVal) return;
 
-  if (btnOpenScanner) {
-    btnOpenScanner.addEventListener('click', async () => {
-      qrModal.classList.remove('hidden');
-      await startQrCamera();
+    guestQrBox.innerHTML = '';
+    new QRCode(guestQrBox, {
+      text: qrCodeVal,
+      width: 180,
+      height: 180,
+      colorDark: '#1c1714',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.H,
     });
+    if (guestQrName) guestQrName.textContent = guestName || 'Tamu Undangan';
+    if (guestQrCodeText) guestQrCodeText.textContent = `Kode: ${qrCodeVal}`;
+    guestQrCard.classList.remove('hidden');
+    if (guestQrEmpty) guestQrEmpty.classList.add('hidden');
   }
 
-  if (btnRestartScanner) {
-    btnRestartScanner.addEventListener('click', startQrCamera);
-  }
-  if (btnStopScanner) {
-    btnStopScanner.addEventListener('click', closeQrModal);
-  }
-  if (qrModalClose) {
-    qrModalClose.addEventListener('click', closeQrModal);
-  }
-  if (qrModal) {
-    qrModal.addEventListener('click', (e) => {
-      if (e.target === qrModal) closeQrModal();
-    });
-  }
+  initGuestQrCode();
 
   /* ------------------------------------------------------------------------
      10. SCROLL REVEAL
@@ -604,4 +473,24 @@
     );
     els.forEach((el) => obs.observe(el));
   }
+
+  /* Fallback otomatis jika ekstensi .JPG / .jpg berbeda casing di server Linux (GitHub Pages) */
+  document.querySelectorAll('[style*="assets/photos/"]').forEach((el) => {
+    const bg = el.style.backgroundImage;
+    const match = bg && bg.match(/url\(["']?([^"')]+)["']?\)/);
+    if (!match || !match[1]) return;
+    const url = match[1];
+    const altUrl = url.endsWith('.JPG')
+      ? `${url.slice(0, -4)}.jpg`
+      : url.endsWith('.jpg')
+        ? `${url.slice(0, -4)}.JPG`
+        : '';
+    if (!altUrl) return;
+    const probe = new Image();
+    probe.onerror = () => {
+      el.style.backgroundImage = `url('${altUrl}')`;
+      if (el.dataset && el.dataset.full === url) el.dataset.full = altUrl;
+    };
+    probe.src = url;
+  });
 })();
