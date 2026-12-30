@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Check-In &amp; Undangan - Sofia &amp; Fahmi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Pinyon+Script&family=Poppins:wght@300;400;500;600&family=Vidaloka&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --cream: #F3DDBF;
+      --cream-light: #FEF4E7;
+      --dark-bg: #1c1714;
+      --card-bg: #27201c;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark-bg);
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      padding: 24px 16px 60px;
+      line-height: 1.55;
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-family: 'Cinzel', serif;
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: var(--cream);
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: 'Vidaloka', serif;
+      font-size: 28px;
+      margin: 4px 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--cream);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+    }
+
+    .login-card {
+      max-width: 420px;
+      margin: 40px auto;
+    }
+
+    .section-title {
+      font-family: 'Vidaloka', serif;
+      font-size: 20px;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--cream);
+      margin: 10px 0 4px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(243, 221, 191, 0.45);
+      background: rgba(255, 255, 255, 0.95);
+      color: #1c1714;
+      font-family: 'Poppins', sans-serif;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: linear-gradient(104deg, #fff 0%, var(--cream) 100%);
+      color: #000;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-pill.secondary {
+      background: transparent;
+      color: var(--cream);
+      border: 1px solid var(--cream);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(104deg, #fff 0%, var(--cream) 100%);
+      color: #000;
+    }
+
+    .add-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .add-form .input-wrap {
+      flex: 1 1 240px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(243, 221, 191, 0.2);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--cream);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-scanned {
+      background: rgba(63, 185, 80, 0.2);
+      color: #7ee787;
+      border: 1px solid #3fb950;
+    }
+
+    .badge-pending {
+      background: rgba(243, 221, 191, 0.14);
+      color: var(--cream);
+      border: 1px solid rgba(243, 221, 191, 0.35);
+    }
+
+    .url-preview {
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .btn-danger {
+      background: rgba(248, 81, 73, 0.18);
+      color: #ff8a80;
+      border: 1px solid rgba(248, 81, 73, 0.6);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(243, 221, 191, 0.45);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-family: 'Vidaloka', serif;
+      font-size: 26px;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .qr-reader-box {
+      width: 100%;
+      max-width: 420px;
+      min-height: 260px;
+      margin: 14px auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(243, 221, 191, 0.5);
+      background: #120e0c;
+    }
+
+    .scan-status {
+      max-width: 420px;
+      margin: 10px auto;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background: rgba(0, 0, 0, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: #231c18;
+      border: 2px solid var(--cream);
+      border-radius: 18px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .qr-box-white {
+      display: inline-block;
+      background: #fff;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .popup-icon { font-size: 42px; margin-bottom: 10px; }
+    .popup-icon.ok { color: #3fb950; }
+    .popup-icon.warn { color: #d29922; }
+    .popup-icon.err { color: #f85149; }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1400;
+      background: #2b211c;
+      color: var(--cream-light);
+      border: 1px solid var(--cream);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <p class="eyebrow">Admin Panel</p>
+      <h1 class="title">Sofia &amp; Fahmi — Daftar Tamu &amp; Check-In</h1>
+    </div>
+
+    <!-- LOGIN VIEW -->
+    <section id="loginView" class="card login-card">
+      <h2 class="section-title">Login Admin</h2>
+      <p style="font-size: 13px; color: rgba(255,255,255,0.78); margin-bottom: 10px;">
+        Masuk menggunakan akun pada sheet <code>user</code> di Google Spreadsheet.
+      </p>
+      <form id="loginForm">
+        <label for="loginUser">Username</label>
+        <input type="text" id="loginUser" required autocomplete="username" />
+        <label for="loginPass">Password</label>
+        <input type="password" id="loginPass" required autocomplete="current-password" />
+        <p id="loginError" class="hidden" style="color: #ff8a80; font-size: 12px; margin-top: 8px;"></p>
+        <div style="margin-top: 16px;">
+          <button type="submit" id="btnLoginSubmit" class="btn-pill" style="width: 100%;">
+            <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+            <span>Masuk</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="dashboardView" class="hidden">
+      <div class="topbar">
+        <div class="tabs">
+          <button type="button" class="btn-pill tab-btn active" data-tab="guestsTab">
+            <i class="fas fa-users" aria-hidden="true"></i>
+            <span>Daftar &amp; Tambah Tamu</span>
+          </button>
+          <button type="button" class="btn-pill secondary tab-btn" data-tab="scanTab">
+            <i class="fas fa-qrcode" aria-hidden="true"></i>
+            <span>Scan Undangan</span>
+          </button>
+        </div>
+        <button type="button" id="btnLogout" class="btn-pill secondary btn-sm">
+          <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+          <span>Keluar (<span id="adminUserLabel"></span>)</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: INSERT TAMU, LINK & QR -->
+      <div id="guestsTab">
+        <div class="card">
+          <h2 class="section-title">Tambah Tamu Undangan</h2>
+          <form id="addGuestForm" class="add-form">
+            <div class="input-wrap">
+              <label for="newGuestName">Nama Lengkap Tamu</label>
+              <input type="text" id="newGuestName" placeholder="Contoh: Nawaf Hamdani" required />
+            </div>
+            <button type="submit" id="btnAddGuest" class="btn-pill">
+              <i class="fas fa-plus" aria-hidden="true"></i>
+              <span>Tambah &amp; Generate QR</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="statTotal" class="stat-num">0</span>
+            <span class="stat-label">Total Undangan</span>
+          </div>
+          <div class="stat-box">
+            <span id="statScanned" class="stat-num">0</span>
+            <span class="stat-label">Sudah Check-In</span>
+          </div>
+          <div class="stat-box">
+            <span id="statPending" class="stat-num">0</span>
+            <span class="stat-label">Belum Check-In</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2 class="section-title" style="margin-bottom:0;">Daftar Tamu (<span id="guestCount">0</span>)</h2>
+            <button type="button" id="btnRefreshGuests" class="btn-pill secondary btn-sm">
+              <i class="fas fa-sync-alt" aria-hidden="true"></i>
+              <span>Refresh Data</span>
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama</th>
+                  <th>Kode QR</th>
+                  <th>Status</th>
+                  <th>Link Undangan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="guestsTableBody">
+                <tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: SCAN QR TAMU -->
+      <div id="scanTab" class="card hidden" style="text-align:center;">
+        <h2 class="section-title">Scan QR Code Undangan Tamu</h2>
+        <p style="font-size: 13px; color: rgba(255,255,255,0.8);">
+          Arahkan kamera admin ke QR Code pada undangan tamu untuk memvalidasi kehadiran.
+        </p>
+        <div id="adminQrReader" class="qr-reader-box"></div>
+        <div id="adminScanStatus" class="scan-status">Klik "Aktifkan Kamera" untuk mulai scan.</div>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" id="btnStartAdminCam" class="btn-pill">
+            <i class="fas fa-camera" aria-hidden="true"></i>
+            <span>Aktifkan Kamera</span>
+          </button>
+          <button type="button" id="btnStopAdminCam" class="btn-pill secondary hidden">
+            <i class="fas fa-stop" aria-hidden="true"></i>
+            <span>Matikan Kamera</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL PREVIEW QR TAMU -->
+  <div id="qrPreviewModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="qrModalName" class="section-title"></h3>
+      <p id="qrModalCode" style="font-size: 12px; color: rgba(255,255,255,0.75);"></p>
+      <div id="qrModalCanvas" class="qr-box-white"></div>
+      <div style="display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btnDownloadGuestQr" class="btn-pill btn-sm">Download PNG</button>
+        <button type="button" id="btnCloseQrModal" class="btn-pill secondary btn-sm">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP HASIL SCAN -->
+  <div id="scanPopup" class="modal hidden" role="alertdialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="scanPopupIcon" class="popup-icon"></div>
+      <h3 id="scanPopupTitle" class="section-title"></h3>
+      <p id="scanPopupMsg" style="font-size: 13px; margin-bottom: 16px;"></p>
+      <button type="button" id="btnCloseScanPopup" class="btn-pill">Scan Berikutnya</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script>
+    (() => {
+      'use strict';
+
+      if (window.location.pathname.endsWith('/index.html')) {
+        window.history.replaceState(null, '', './' + window.location.search + window.location.hash);
+      }
+
+      const API_URL = 'https://script.google.com/macros/s/AKfycbwMgT_vcNERw1znN7pXhQYOdV34dnGSDL96omKgswfgSYXd51u6Z5q-k2hMqTnKHc7w/exec';
+      const AUTH_KEY = 'sf27_admin_user';
+
+      const loginView = document.getElementById('loginView');
+      const dashboardView = document.getElementById('dashboardView');
+      const loginForm = document.getElementById('loginForm');
+      const loginError = document.getElementById('loginError');
+      const adminUserLabel = document.getElementById('adminUserLabel');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.add('hidden'), 2400);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function buildInviteUrl(guest) {
+        const cleanPath = window.location.pathname.replace(/\/admin(\/index\.html)?\/?$/, '/');
+        const base = `${window.location.origin}${cleanPath}`;
+        const params = new URLSearchParams({ to: guest.name });
+        if (guest.code) params.set('code', guest.code);
+        return `${base}?${params.toString()}`;
+      }
+
+      /* ---------------- AUTH ---------------- */
+      function setLoggedIn(username) {
+        sessionStorage.setItem(AUTH_KEY, username);
+        adminUserLabel.textContent = username;
+        loginView.classList.add('hidden');
+        dashboardView.classList.remove('hidden');
+        loadGuests();
+      }
+
+      const savedUser = sessionStorage.getItem(AUTH_KEY);
+      if (savedUser) {
+        setLoggedIn(savedUser);
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.classList.add('hidden');
+        const btn = document.getElementById('btnLoginSubmit');
+        btn.disabled = true;
+        const u = document.getElementById('loginUser').value.trim();
+        const p = document.getElementById('loginPass').value.trim();
+
+        try {
+          const res = await fetch(`${API_URL}?action=login&username=${encodeURIComponent(u)}&password=${encodeURIComponent(p)}`, { cache: 'no-store' });
+          const data = await res.json();
+          if (data && data.ok) {
+            setLoggedIn(data.username || u);
+          } else {
+            loginError.textContent = (data && data.message) || 'Login gagal.';
+            loginError.classList.remove('hidden');
+          }
+        } catch {
+          loginError.textContent = 'Gagal terhubung ke Spreadsheet. Pastikan Apps Script sudah di-deploy.';
+          loginError.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', async () => {
+        await stopCamera();
+        sessionStorage.removeItem(AUTH_KEY);
+        dashboardView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+      });
+
+      /* ---------------- TABS ---------------- */
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('active');
+            b.classList.add('secondary');
+          });
+          btn.classList.add('active');
+          btn.classList.remove('secondary');
+
+          const target = btn.dataset.tab;
+          document.getElementById('guestsTab').classList.toggle('hidden', target !== 'guestsTab');
+          document.getElementById('scanTab').classList.toggle('hidden', target !== 'scanTab');
+
+          if (target !== 'scanTab') {
+            await stopCamera();
+          } else {
+            loadGuests();
+          }
+        });
+      });
+
+      /* ---------------- GUEST LIST & INSERT ---------------- */
+      const guestsTableBody = document.getElementById('guestsTableBody');
+      const guestCountEl = document.getElementById('guestCount');
+
+      async function loadGuests() {
+        guestsTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Memuat data dari Spreadsheet...</td></tr>';
+        try {
+          const res = await fetch(`${API_URL}?action=guests`, { cache: 'no-store' });
+          const list = await res.json();
+          if (!Array.isArray(list)) throw new Error('Invalid');
+          renderGuests(list);
+        } catch {
+          guestsTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#ff8a80;">Gagal memuat daftar tamu.</td></tr>';
+        }
+      }
+
+      function renderGuests(list) {
+        const scannedCount = list.filter((g) => String(g.status || '').trim().toLowerCase() === 'scanned').length;
+        document.getElementById('statTotal').textContent = list.length;
+        document.getElementById('statScanned').textContent = scannedCount;
+        document.getElementById('statPending').textContent = list.length - scannedCount;
+        guestCountEl.textContent = list.length;
+        if (list.length === 0) {
+          guestsTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada tamu di sheet "undangan".</td></tr>';
+          return;
+        }
+        guestsTableBody.innerHTML = list.map((g, idx) => {
+          const url = buildInviteUrl(g);
+          const isScanned = String(g.status || '').trim().toLowerCase() === 'scanned';
+          const badge = isScanned
+            ? '<span class="badge badge-scanned">scanned</span>'
+            : '<span class="badge badge-pending">belum</span>';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(g.name)}</strong></td>
+              <td><code>${escapeHtml(g.code || '-')}</code></td>
+              <td>${badge}</td>
+              <td><div class="url-preview" title="${escapeHtml(url)}">${escapeHtml(url)}</div></td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn-pill btn-sm" data-copy-url="${escapeHtml(url)}">Salin Link</button>
+                <button type="button" class="btn-pill secondary btn-sm" data-qr-idx="${idx}">QR</button>
+                <button type="button" class="btn-pill btn-danger btn-sm" data-del-idx="${idx}">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        guestsTableBody.querySelectorAll('[data-copy-url]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            try {
+              await navigator.clipboard.writeText(b.dataset.copyUrl);
+              showToast('Link undangan disalin');
+            } catch {
+              showToast('Gagal menyalin');
+            }
+          });
+        });
+
+        guestsTableBody.querySelectorAll('[data-qr-idx]').forEach((b) => {
+          b.addEventListener('click', () => openQrModal(list[Number(b.dataset.qrIdx)]));
+        });
+
+        guestsTableBody.querySelectorAll('[data-del-idx]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const guest = list[Number(b.dataset.delIdx)];
+            if (!guest || !confirm(`Hapus undangan atas nama "${guest.name}"?`)) return;
+            b.disabled = true;
+            try {
+              const q = `action=deleteGuest&code=${encodeURIComponent(guest.code || '')}&name=${encodeURIComponent(guest.name || '')}`;
+              const res = await fetch(`${API_URL}?${q}`, { cache: 'no-store' });
+              const data = await res.json();
+              if (data && data.ok) {
+                showToast(`Tamu "${guest.name}" dihapus`);
+                await loadGuests();
+              } else {
+                showToast((data && data.message) || 'Gagal menghapus tamu');
+              }
+            } catch {
+              showToast('Gagal terhubung ke Spreadsheet');
+            } finally {
+              b.disabled = false;
+            }
+          });
+        });
+      }
+
+      document.getElementById('btnRefreshGuests').addEventListener('click', loadGuests);
+
+      document.getElementById('addGuestForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newGuestName');
+        const name = input.value.trim();
+        if (!name) return;
+        const btn = document.getElementById('btnAddGuest');
+        btn.disabled = true;
+
+        try {
+          const res = await fetch(`${API_URL}?action=addGuest&name=${encodeURIComponent(name)}`, { cache: 'no-store' });
+          const data = await res.json();
+          if (data && data.ok && data.guest) {
+            input.value = '';
+            showToast(`Tamu "${data.guest.name}" ditambahkan (${data.guest.code})`);
+            await loadGuests();
+            openQrModal(data.guest);
+          } else {
+            showToast((data && data.message) || 'Gagal menambah tamu');
+          }
+        } catch {
+          showToast('Gagal terhubung ke Spreadsheet');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      /* ---------------- QR MODAL ---------------- */
+      const qrPreviewModal = document.getElementById('qrPreviewModal');
+      const qrModalCanvas = document.getElementById('qrModalCanvas');
+      let currentQrName = 'qr-tamu';
+
+      function openQrModal(guest) {
+        if (!guest || !guest.code) {
+          showToast('Tamu ini belum memiliki Kode QR. Tambahkan ulang atau isi kolom Kode_QR di sheet.');
+          return;
+        }
+        currentQrName = guest.name;
+        document.getElementById('qrModalName').textContent = guest.name;
+        document.getElementById('qrModalCode').textContent = `Kode QR: ${guest.code}`;
+        qrModalCanvas.innerHTML = '';
+        new QRCode(qrModalCanvas, {
+          text: guest.code,
+          width: 200,
+          height: 200,
+          colorDark: '#1c1714',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+        qrPreviewModal.classList.remove('hidden');
+      }
+
+      document.getElementById('btnCloseQrModal').addEventListener('click', () => qrPreviewModal.classList.add('hidden'));
+      document.getElementById('btnDownloadGuestQr').addEventListener('click', () => {
+        const canvas = qrModalCanvas.querySelector('canvas');
+        const img = qrModalCanvas.querySelector('img');
+        const url = canvas ? canvas.toDataURL('image/png') : (img ? img.src : '');
+        if (!url) return;
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `qr-${currentQrName.toLowerCase().replace(/\s+/g, '-')}.png`;
+        a.click();
+      });
+
+      /* ---------------- ADMIN SCANNER ---------------- */
+      let scanner = null;
+      let isScanning = false;
+      const scanStatus = document.getElementById('adminScanStatus');
+      const btnStartCam = document.getElementById('btnStartAdminCam');
+      const btnStopCam = document.getElementById('btnStopAdminCam');
+      const scanPopup = document.getElementById('scanPopup');
+
+      function showPopup(type, title, msg) {
+        const icon = document.getElementById('scanPopupIcon');
+        icon.className = `popup-icon ${type}`;
+        icon.innerHTML = type === 'ok'
+          ? '<i class="fas fa-check-circle"></i>'
+          : type === 'warn'
+            ? '<i class="fas fa-exclamation-circle"></i>'
+            : '<i class="fas fa-times-circle"></i>';
+        document.getElementById('scanPopupTitle').textContent = title;
+        document.getElementById('scanPopupMsg').textContent = msg;
+        scanPopup.classList.remove('hidden');
+      }
+
+      async function stopCamera() {
+        if (scanner && isScanning) {
+          try { await scanner.stop(); } catch {}
+          isScanning = false;
+        }
+        btnStartCam.classList.remove('hidden');
+        btnStopCam.classList.add('hidden');
+      }
+
+      async function startCamera() {
+        if (typeof Html5Qrcode === 'undefined') {
+          scanStatus.textContent = 'Library scanner gagal dimuat.';
+          return;
+        }
+        if (!scanner) scanner = new Html5Qrcode('adminQrReader');
+        await stopCamera();
+        scanStatus.textContent = 'Mengaktifkan kamera...';
+
+        const onDecoded = async (text) => {
+          await stopCamera();
+          const code = String(text || '').trim();
+          scanStatus.textContent = `Memvalidasi kode "${code}" ke Spreadsheet...`;
+          try {
+            const res = await fetch(`${API_URL}?action=checkin&code=${encodeURIComponent(code)}`, { cache: 'no-store' });
+            const data = await res.json();
+            if (data.ok) {
+              showPopup('ok', 'Confirmed', data.message);
+              loadGuests();
+            } else if (data.reason === 'already_scanned') {
+              showPopup('warn', 'Sudah Check-In', data.message);
+            } else {
+              showPopup('err', 'Check-In Ditolak', data.message || 'QR tidak terdaftar.');
+            }
+          } catch {
+            showPopup('err', 'Error Koneksi', 'Gagal memvalidasi ke Spreadsheet.');
+          }
+          scanStatus.textContent = 'Selesai. Klik "Scan Berikutnya" atau "Aktifkan Kamera".';
+        };
+
+        const attempts = [{ facingMode: 'environment' }, { facingMode: 'user' }];
+        try {
+          const cams = await Html5Qrcode.getCameras();
+          if (Array.isArray(cams) && cams.length) attempts.push(cams[0].id);
+        } catch {}
+
+        for (const cam of attempts) {
+          try {
+            await scanner.start(cam, { fps: 10, qrbox: { width: 230, height: 230 } }, onDecoded, () => {});
+            isScanning = true;
+            btnStartCam.classList.add('hidden');
+            btnStopCam.classList.remove('hidden');
+            scanStatus.textContent = 'Kamera aktif. Arahkan ke QR Code tamu.';
+            return;
+          } catch {}
+        }
+        scanStatus.textContent = 'Gagal mengaktifkan kamera. Pastikan izin kamera aktif.';
+      }
+
+      btnStartCam.addEventListener('click', startCamera);
+      btnStopCam.addEventListener('click', stopCamera);
+      document.getElementById('btnCloseScanPopup').addEventListener('click', () => {
+        scanPopup.classList.add('hidden');
+        startCamera();
+      });
+    })();
+  </script>
+</body>
+
+</html>

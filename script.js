@@ -6,6 +6,10 @@
 (() => {
   'use strict';
 
+  if (window.location.pathname.endsWith('/index.html')) {
+    window.history.replaceState(null, '', './' + window.location.search + window.location.hash);
+  }
+
   const WEDDING_DATE = new Date('2027-01-30T17:00:00+07:00').getTime();
   const WISHES_KEY = 'sofia_fahmi_cui_wishes_v3';
   const RSVP_KEY = 'sofia_fahmi_rsvp_v3';
