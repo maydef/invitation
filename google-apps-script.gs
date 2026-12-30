@@ -90,6 +90,37 @@ function doGet(e) {
     }
   }
 
+  if (action === 'deleteGuest') {
+    var delCode = String(p.code || '').trim().toLowerCase();
+    var delName = String(p.name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    if (!delCode && !delName) {
+      return jsonResponse({ ok: false, message: 'Parameter tamu tidak valid.' });
+    }
+    var lockDel = LockService.getScriptLock();
+    lockDel.waitLock(10000);
+    try {
+      var delSheet = ss.getSheetByName('undangan');
+      if (!delSheet) {
+        return jsonResponse({ ok: false, message: 'Sheet "undangan" tidak ditemukan.' });
+      }
+      var delRows = delSheet.getDataRange().getValues();
+      for (var d = 1; d < delRows.length; d++) {
+        var rDelName = String(delRows[d][0] || '').trim().toLowerCase().replace(/\s+/g, ' ');
+        var rDelCode = String(delRows[d][1] || '').trim().toLowerCase();
+        var matchCode = delCode && rDelCode === delCode;
+        var matchName = !delCode && delName && rDelName === delName;
+        if (matchCode || matchName) {
+          var removedName = String(delRows[d][0] || '').trim();
+          delSheet.deleteRow(d + 1);
+          return jsonResponse({ ok: true, name: removedName });
+        }
+      }
+      return jsonResponse({ ok: false, message: 'Data tamu tidak ditemukan.' });
+    } finally {
+      lockDel.releaseLock();
+    }
+  }
+
   if (action === 'checkin') {
     var targetCode = String(p.code || '').trim();
     var targetName = String(p.name || '').trim();

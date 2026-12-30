@@ -207,6 +207,40 @@
       color: rgba(255, 255, 255, 0.78);
     }
 
+    .btn-danger {
+      background: rgba(248, 81, 73, 0.18);
+      color: #ff8a80;
+      border: 1px solid rgba(248, 81, 73, 0.6);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--card-bg);
+      border: 1px solid rgba(243, 221, 191, 0.45);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-num {
+      display: block;
+      font-family: 'Vidaloka', serif;
+      font-size: 26px;
+      color: var(--cream);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
     .qr-reader-box {
       width: 100%;
       max-width: 420px;
@@ -327,6 +361,21 @@
 
       <!-- TAB 1: INSERT TAMU, LINK & QR -->
       <div id="guestsTab">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="statTotal" class="stat-num">0</span>
+            <span class="stat-label">Total Undangan</span>
+          </div>
+          <div class="stat-box">
+            <span id="statScanned" class="stat-num">0</span>
+            <span class="stat-label">Sudah Check-In</span>
+          </div>
+          <div class="stat-box">
+            <span id="statPending" class="stat-num">0</span>
+            <span class="stat-label">Belum Check-In</span>
+          </div>
+        </div>
+
         <div class="card">
           <h2 class="section-title">Tambah Tamu Undangan</h2>
           <form id="addGuestForm" class="add-form">
@@ -339,6 +388,21 @@
               <span>Tambah &amp; Generate QR</span>
             </button>
           </form>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span id="statTotal" class="stat-num">0</span>
+            <span class="stat-label">Total Undangan</span>
+          </div>
+          <div class="stat-box">
+            <span id="statScanned" class="stat-num">0</span>
+            <span class="stat-label">Sudah Check-In</span>
+          </div>
+          <div class="stat-box">
+            <span id="statPending" class="stat-num">0</span>
+            <span class="stat-label">Belum Check-In</span>
+          </div>
         </div>
 
         <div class="card">
@@ -538,6 +602,10 @@
       }
 
       function renderGuests(list) {
+        const scannedCount = list.filter((g) => String(g.status || '').trim().toLowerCase() === 'scanned').length;
+        document.getElementById('statTotal').textContent = list.length;
+        document.getElementById('statScanned').textContent = scannedCount;
+        document.getElementById('statPending').textContent = list.length - scannedCount;
         guestCountEl.textContent = list.length;
         if (list.length === 0) {
           guestsTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center;">Belum ada tamu di sheet "undangan".</td></tr>';
@@ -558,6 +626,7 @@
               <td style="white-space:nowrap;">
                 <button type="button" class="btn-pill btn-sm" data-copy-url="${escapeHtml(url)}">Salin Link</button>
                 <button type="button" class="btn-pill secondary btn-sm" data-qr-idx="${idx}">QR</button>
+                <button type="button" class="btn-pill btn-danger btn-sm" data-del-idx="${idx}">Hapus</button>
               </td>
             </tr>
           `;
@@ -576,6 +645,29 @@
 
         guestsTableBody.querySelectorAll('[data-qr-idx]').forEach((b) => {
           b.addEventListener('click', () => openQrModal(list[Number(b.dataset.qrIdx)]));
+        });
+
+        guestsTableBody.querySelectorAll('[data-del-idx]').forEach((b) => {
+          b.addEventListener('click', async () => {
+            const guest = list[Number(b.dataset.delIdx)];
+            if (!guest || !confirm(`Hapus undangan atas nama "${guest.name}"?`)) return;
+            b.disabled = true;
+            try {
+              const q = `action=deleteGuest&code=${encodeURIComponent(guest.code || '')}&name=${encodeURIComponent(guest.name || '')}`;
+              const res = await fetch(`${API_URL}?${q}`, { cache: 'no-store' });
+              const data = await res.json();
+              if (data && data.ok) {
+                showToast(`Tamu "${guest.name}" dihapus`);
+                await loadGuests();
+              } else {
+                showToast((data && data.message) || 'Gagal menghapus tamu');
+              }
+            } catch {
+              showToast('Gagal terhubung ke Spreadsheet');
+            } finally {
+              b.disabled = false;
+            }
+          });
         });
       }
 
